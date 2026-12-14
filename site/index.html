@@ -614,6 +614,7 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
   <div class="checkout" id="checkout">
     <div class="tot"><span>Total estimado</span><b id="tot">R$ 0,00</b></div>
     <div class="fields">
+      <label>Seu nome<input id="fName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
       <div class="seg" role="radiogroup" aria-label="Entrega ou retirada">
         <label><input type="radio" name="ent" value="Entrega" checked><span>Entrega</span></label>
         <label><input type="radio" name="ent" value="Retirada"><span>Retirada</span></label>
@@ -764,11 +765,13 @@ function bag(bump){
 }
 function link(){
   const R=rows();const t=R.reduce((s,r)=>s+(r.p.preco||0)*r.c.n,0);
+  const nm=$('fName').value.trim();
   const ent=document.querySelector('input[name=ent]:checked').value,pag=document.querySelector('input[name=pag]:checked').value;
-  const msg=`Olá, Solari! Quero fazer este pedido:\n\n`+R.map(({c,p})=>`• ${c.n}x ${p.nome}${c.op?' ('+c.op+')':''} · ${p.preco==null?'sob consulta':brl(p.preco*c.n)}`).join('\n')
+  const msg=`Olá, Solari! ${nm?`Sou ${nm} e q`:'Q'}uero fazer este pedido:\n\n`+R.map(({c,p})=>`• ${c.n}x ${p.nome}${c.op?' ('+c.op+')':''} · ${p.preco==null?'sob consulta':brl(p.preco*c.n)}`).join('\n')
     +`\n\nTotal: ${brl(t)}${R.some(r=>r.p.preco==null)?' + itens sob consulta':''}\nEntrega ou retirada: ${ent}\nPagamento: ${pag}`;
   $('send').href=R.length?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:'#';
 }
+$('fName').addEventListener('input',link);
 document.querySelectorAll('input[name=ent],input[name=pag]').forEach(r=>r.addEventListener('change',link));
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('[data-k]'),r=e.target.closest('[data-rm]');
