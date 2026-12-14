@@ -377,6 +377,7 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:70;background:var(--plum);color:#f6ece2;padding:14px 20px;border-radius:99px;display:flex;align-items:center;gap:12px;font-size:15px;box-shadow:0 16px 36px -14px rgba(0,0,0,.55);transition:all .35s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast svg{width:20px;height:20px;color:var(--gold3)}
+@media(max-width:700px){.toast{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);max-width:calc(100vw - 24px);font-size:14px;padding:12px 16px}}
 .toast button{border:0;background:none;color:var(--gold3);text-decoration:underline;padding:0 0 0 6px;font-size:15px}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -620,12 +621,13 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
           <label><input type="radio" name="ent" value="Entrega" checked><span>Entrega</span></label>
           <label><input type="radio" name="ent" value="Retirada"><span>Retirada</span></label>
         </div>
+        <label id="fEndW">Endereço ou bairro para entrega<input id="fEnd" autocomplete="street-address" placeholder="Rua, número e bairro"></label>
         <div class="seg" role="radiogroup" aria-label="Forma de pagamento">
           <label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label>
           <label><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label>
           <label><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label>
         </div>
-        <label>Observação<textarea id="fObs" rows="2" placeholder="Bairro, data desejada, presente…"></textarea></label>
+        <label>Observação<textarea id="fObs" rows="2" placeholder="Data desejada, embalagem para presente…"></textarea></label>
       </div>
     </details>
     <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar pedido pelo WhatsApp</a>
@@ -767,13 +769,13 @@ function bag(bump){
 }
 function link(){
   const R=rows();const t=R.reduce((s,r)=>s+(r.p.preco||0)*r.c.n,0);
-  const nm=$('fName').value.trim(),obs=$('fObs').value.trim();
-  const ent=document.querySelector('input[name=ent]:checked').value,pag=document.querySelector('input[name=pag]:checked').value;
+  const nm=$('fName').value.trim(),obs=$('fObs').value.trim(),end=$('fEnd').value.trim();
+  const ent=document.querySelector('input[name=ent]:checked').value;$('fEndW').style.display=ent==='Entrega'?'':'none';const pag=document.querySelector('input[name=pag]:checked').value;
   const msg=`Olá, Solari! ${nm?`Sou ${nm} e q`:'Q'}uero fazer este pedido:\n\n`+R.map(({c,p})=>`• ${c.n}x ${p.nome}${c.op?' ('+c.op+')':''} · ${p.preco==null?'sob consulta':brl(p.preco*c.n)}`).join('\n')
-    +`\n\nTotal: ${brl(t)}${R.some(r=>r.p.preco==null)?' + itens sob consulta':''}\nEntrega ou retirada: ${ent}\nPagamento: ${pag}${obs?`\nObservação: ${obs}`:''}`;
+    +`\n\nTotal: ${brl(t)}${R.some(r=>r.p.preco==null)?' + itens sob consulta':''}\nEntrega ou retirada: ${ent}${ent==='Entrega'&&end?`\nEndereço: ${end}`:''}\nPagamento: ${pag}${obs?`\nObservação: ${obs}`:''}`;
   $('send').href=R.length?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:'#';
 }
-['fName','fObs'].forEach(i=>$(i).addEventListener('input',link));
+['fName','fObs','fEnd'].forEach(i=>$(i).addEventListener('input',link));
 document.querySelectorAll('input[name=ent],input[name=pag]').forEach(r=>r.addEventListener('change',link));
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('[data-k]'),r=e.target.closest('[data-rm]');
