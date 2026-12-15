@@ -720,7 +720,8 @@ function setCat(c,scroll=true){cat=c;$('q').value='';render();if(scroll)$('loja'
 const pd=$('pd');
 function openP(id,push=true){
   const p=P.find(x=>x.id===id);if(!p)return;
-  const G=[...new Set([p.foto,...(p.galeria||[])])];
+  const GL=p.galeria||[],base=p.foto.replace('p/','');
+  const G=[...new Set(GL.some(g=>g.endsWith('/'+base))?GL:[p.foto,...GL])];
   const n=(p.opcoes||[]).length;
   pd.innerHTML=`<button class="x" id="pdX" aria-label="Fechar"><svg><use href="#i-x"/></svg></button><div class="in">
     <div class="gal"><div class="big" id="pdBig">${pic(G[0],p.nome,'',false)}</div>
