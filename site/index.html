@@ -225,7 +225,7 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(4
 .xmas h2{font-size:clamp(36px,5vw,60px);max-width:13ch}
 .xmas p{max-width:42ch;color:#ead6cf;font-size:17.5px;margin:0}
 .xmas .row{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){.xmas:before{background:linear-gradient(0deg,rgba(42,15,22,.97) 0%,rgba(42,15,22,.86) 46%,rgba(42,15,22,.15) 100%)}.xmas .wrap{justify-content:flex-end;min-height:620px;padding-bottom:48px}.xmas picture img{object-position:62% 0}}
+@media(max-width:760px){.xmas picture{position:relative;display:block;aspect-ratio:900/549}.xmas picture:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(0deg,#2a0f16,rgba(42,15,22,0))}.xmas:before{display:none}.xmas picture img{object-position:center}.xmas .wrap{min-height:0;padding-top:28px;padding-bottom:48px}}
 
 /* coleções */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
