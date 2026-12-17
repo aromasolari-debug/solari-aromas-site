@@ -85,10 +85,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 header.site{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(43,26,34,.5)}
 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;gap:16px}
-.hd nav{display:flex;gap:26px}
-.hd nav a{text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:6px 0;position:relative}
+.hd nav{display:flex;gap:clamp(14px,1.6vw,26px)}
+.hd nav a{white-space:nowrap;text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding:6px 0;position:relative}
 .hd nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold2);transition:right .3s}
 .hd nav a:hover{color:var(--ink)}.hd nav a:hover:after{right:0}
+@media(max-width:1240px){.hd nav a{font-size:13px;letter-spacing:.08em}.hd nav a[href="#sobre"]{display:none}}
+@media(max-width:1020px){.hd nav a[href="#como"]{display:none}}
 .brand{display:block;justify-self:center}
 .brand img{height:54px;width:auto}
 .actions{display:flex;justify-content:flex-end;align-items:center;gap:6px}
@@ -174,6 +176,26 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(4
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
 .chips::-webkit-scrollbar{display:none}
+.hero .pic img.pf{object-position:center 30%}
+@media(max-width:900px){.hero .pic img.pf{object-position:center 60%}}
+.news{background:linear-gradient(180deg,var(--cream),var(--paper))}
+.nw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,22px);box-shadow:0 30px 60px -40px rgba(43,26,34,.35)}
+.nw .ph{position:relative;display:block;border:0;padding:0;background:none;border-radius:16px;overflow:hidden;aspect-ratio:1;cursor:pointer}
+.nw .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nw .ph:hover img{transform:scale(1.04)}
+.nw .new{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:var(--gold3);font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-radius:99px;padding:8px 14px}
+.nw .new:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold3);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nw h3{font-size:clamp(28px,3.4vw,42px);margin:14px 0 6px}
+.nw .when{color:var(--soft);font-size:14px}
+.nw .d{color:var(--soft);white-space:pre-line;margin:14px 0 0;font-size:16px}
+.nw .pr{font-family:Marcellus,serif;font-size:30px;color:var(--ink);margin:18px 0}
+.nw .ops{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.nw .ops span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px}
+.nw .btn{color:var(--plum)}
+.news-more{margin-top:clamp(30px,4vw,48px)}
+.news-more h3{font-size:24px;margin:0 0 18px;text-align:center}
+@media(max-width:760px){.nw{grid-template-columns:1fr}.nw .d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
 .chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;min-height:42px;padding:0 18px;font-size:14.5px;white-space:nowrap;transition:all .2s}
 .chip:hover{border-color:var(--gold2)}
 .chip.on{background:var(--plum);border-color:var(--plum);color:#f6ece2}
@@ -419,6 +441,7 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
   <div class="wrap hd">
     <button class="ic menu-btn" id="menuBtn" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
     <nav aria-label="Principal">
+      <a href="#novidades">Novidades</a>
       <a href="#loja">Loja</a>
       <a href="#natal">Natal</a>
       <a href="#como">Como comprar</a>
@@ -435,6 +458,7 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 
 <aside class="mnav" id="mnav" aria-label="Menu" aria-hidden="true">
   <div class="top"><img src="img/marca/logo.png" alt="SoLARI Aromas" width="472" height="195"><button class="ic" data-close-menu aria-label="Fechar menu"><svg><use href="#i-x"/></svg></button></div>
+  <a href="#novidades" data-close-menu>Novidades</a>
   <a href="#loja" data-close-menu>Loja</a>
   <a href="#categorias" data-close-menu>Categorias</a>
   <a href="#natal" data-close-menu>Natal</a>
@@ -461,7 +485,8 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
       </div>
     </div>
     <div class="pic" id="heroPics">
-      <picture class="sl on"><source srcset="img/s/hero.webp" type="image/webp"><img src="img/s/hero.jpg" alt="Linha lavanda Solari com difusores, sabonete líquido e óleos essenciais" width="862" height="1135" fetchpriority="high"></picture>
+      <picture class="sl on"><source srcset="img/s/hero-perfume.webp" type="image/webp"><img src="img/s/hero-perfume.jpg" alt="Novidade: perfume capilar Solari em cinco fragrâncias" width="1000" height="1250" fetchpriority="high" class="pf"></picture>
+      <picture class="sl"><source srcset="img/s/hero.webp" type="image/webp"><img src="img/s/hero.jpg" alt="Linha lavanda Solari com difusores, sabonete líquido e óleos essenciais" width="862" height="1135" loading="lazy"></picture>
       <picture class="sl"><source srcset="img/s/hero-meia.webp" type="image/webp"><img src="img/s/hero-meia.jpg" alt="Novidade: meia de silicone hidratante Solari" width="900" height="1105" loading="lazy" style="object-position:center 55%"></picture>
       <picture class="sl"><source srcset="img/s/hero-escalda.webp" type="image/webp"><img src="img/s/hero-escalda.jpg" alt="Escalda pés Solari com lavanda e camomila" width="900" height="1241" loading="lazy" style="object-position:center 45%"></picture>
       <picture class="sl"><source srcset="img/s/hero-latinha.webp" type="image/webp"><img src="img/s/hero-latinha.jpg" alt="Vela latinha Solari acesa na palma da mão" width="900" height="1125" loading="lazy" style="object-position:center 40%"></picture>
@@ -477,6 +502,17 @@ dialog.pd[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
     <div class="perk"><svg><use href="#i-gift"/></svg><div><b>Personalizados</b><small>kits para presentear</small></div></div>
     <div class="perk"><svg><use href="#i-card"/></svg><div><b>Pix, cartão ou dinheiro</b><small>você escolhe</small></div></div>
     <div class="perk"><svg><use href="#i-chat"/></svg><div><b>Pedido pelo WhatsApp</b><small>atendimento direto</small></div></div>
+  </div>
+</section>
+
+<section class="band news" id="novidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span class="eyebrow">Novidades</span></div>
+      <h2>Acabou de chegar na Solari</h2>
+    </div>
+    <div id="newTop"></div>
+    <div class="news-more" id="newMore" hidden><h3>Outras novidades</h3><div class="grid" id="newGrid"></div></div>
   </div>
 </section>
 
@@ -702,7 +738,11 @@ function render(){
   if(!o&&cat==='Natal')L.sort((a,b)=>(b.categoria==='Natal')-(a.categoria==='Natal'));
   $('ttl').textContent=(cat==='Natal'?'Presentes de Natal':cat)||(q?'Resultado da busca':'Todos os produtos');
   $('cnt').textContent=L.length+(L.length===1?' produto':' produtos');
-  $('grid').innerHTML=L.length?L.map((p,i)=>{
+  $('grid').innerHTML=L.length?L.map(card).join('')
+    :`<div class="empty"><div class="serif">Nada encontrado</div>Tente outra palavra ou <button class="chip" data-cat="">ver todos</button></div>`;
+  chips();
+}
+function card(p,i){
     const alt=(p.galeria||[]).find(g=>!g.endsWith(p.foto.replace('p/','')));
     const n=(p.opcoes||[]).length;
     return `<article class="card" style="animation-delay:${Math.min(i,8)*45}ms">
@@ -710,9 +750,22 @@ function render(){
     <div class="b"><span class="c">${esc(p.categoria)}</span><h3>${esc(p.nome)}</h3>
     ${n?`<span class="opts">${n} ${p.id==='linha-casa'?'itens na linha':'opções de aroma'}</span>`:''}
     <div class="foot"><span class="price${p.preco==null?' q':''}">${brl(p.preco)}${p.preco!=null&&/unidade/i.test(p.descricao)?'<small>/un.</small>':''}</span>
-    <button class="add" ${n||p.preco==null?`data-open="${esc(p.id)}"`:`data-quick="${esc(p.id)}"`} aria-label="${n?'Escolher aroma de':'Adicionar'} ${esc(p.nome)}"><svg><use href="#i-${n||p.preco==null?'arrow':'plus'}"/></svg></button></div></div></article>`}).join('')
-    :`<div class="empty"><div class="serif">Nada encontrado</div>Tente outra palavra ou <button class="chip" data-cat="">ver todos</button></div>`;
-  chips();
+    <button class="add" ${n||p.preco==null?`data-open="${esc(p.id)}"`:`data-quick="${esc(p.id)}"`} aria-label="${n?'Escolher aroma de':'Adicionar'} ${esc(p.nome)}"><svg><use href="#i-${n||p.preco==null?'arrow':'plus'}"/></svg></button></div></div></article>`}
+function news(){
+  const N=P.filter(p=>p.novidade).sort((a,b)=>b.novidade.localeCompare(a.novidade));
+  if(!N.length){$('novidades').hidden=true;return}
+  const p=N[0],n=(p.opcoes||[]).length,[y,m,d]=p.novidade.split('-');
+  const dias=Math.floor((Date.now()-new Date(+y,m-1,+d))/864e5);
+  const quando=dias<=0?'Chegou hoje':dias===1?'Chegou ontem':dias<7?`Chegou há ${dias} dias`:`Chegou em ${d}/${m}`;
+  $('newTop').innerHTML=`<article class="nw reveal in">
+    <button class="ph" data-open="${esc(p.id)}" aria-label="Ver detalhes de ${esc(p.nome)}">${pic(p.foto,p.nome)}</button>
+    <div><span class="new">Mais recente</span>
+    <h3>${esc(p.nome)}</h3><span class="when">${quando} · ${esc(p.categoria)}</span>
+    <p class="d">${esc(p.descricao)}</p>
+    ${n?`<div class="ops">${p.opcoes.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}
+    <div class="pr">${brl(p.preco)}</div>
+    <button class="btn btn-gold" data-open="${esc(p.id)}">${n?'Escolher fragrância':'Ver produto'} <svg><use href="#i-arrow"/></svg></button></div></article>`;
+  const R=N.slice(1);$('newMore').hidden=!R.length;$('newGrid').innerHTML=R.map(card).join('');
 }
 function setCat(c,scroll=true){cat=c;$('q').value='';render();if(scroll)$('loja').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 
@@ -811,7 +864,7 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',render);$('ord').addEventListener('change',render);
 
 fetch('produtos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-  P=d;drawCats();render();bag();
+  P=d;drawCats();news();render();bag();
   $('igStrip').innerHTML=['vela-feliz-natal','body-splash','kit-natal','sabonete-massageador','home-spray','velinha-flor'].map(id=>{const p=P.find(x=>x.id===id);return p?`<a href="https://instagram.com/solari_aromas" target="_blank" rel="noopener" aria-label="Instagram">${pic(p.foto,'')}</a>`:''}).join('');
   const m=location.hash.match(/^#produto=(.+)$/);if(m)openP(decodeURIComponent(m[1]),false);
 }).catch(()=>{$('grid').innerHTML='<div class="empty">Não foi possível carregar os produtos. Fale com a gente pelo WhatsApp.</div>'});
